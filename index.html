@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanuran Sarveswaran | Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <header class="main-nav">
+        <div class="navbar">
+            <a class="logo" href="index.html">Thanuran Portfolio</a>
+
+            <nav id="mobileNav" class="nav-links" aria-label="Hauptnavigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">&Uuml;ber mich</a>
+                <a href="projects.html">Projekte</a>
+                <a href="gallery.html">Galerie</a>
+                <a href="contact.html">Kontakt</a>
+                <a href="game.html">Game</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-button" type="button" aria-label="Farbschema wechseln">&#9728;</button>
+                <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero fade">
+            <div class="hero-copy">
+                <p class="eyebrow">Portfolio Website</p>
+                <h1>Ich bin Thanuran Sarveswaran und baue Schritt f&uuml;r Schritt meine ersten Web- und Game-Projekte.</h1>
+                <p class="lead">
+                    Mich interessieren Webentwicklung, kreative Interfaces, JavaScript und kleine Spiele.
+                    Diese Website zeigt meine aktuellen Arbeiten und was ich gerade lerne.
+                </p>
+
+                <div class="button-row">
+                    <a class="button" href="projects.html">Projekte ansehen</a>
+                    <a class="button secondary" href="game.html">Snake Game starten</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="profile-frame">
+                    <img class="profile-image" src="thanuran.jpg" alt="Portraet von Thanuran Sarveswaran">
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section fade">
+            <div class="section-heading">
+                <p class="eyebrow">Aktuell</p>
+                <h2>Woran ich gerade arbeite</h2>
+            </div>
+
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Webentwicklung</h3>
+                    <p>Ich lerne saubere HTML-Strukturen, responsive CSS-Layouts und einfache Interaktionen mit JavaScript.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Game-Prototypen</h3>
+                    <p>Mit kleinen Spielen wie Snake trainiere ich Logik, Zustandsverwaltung und den Umgang mit dem Canvas.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Kreative Projekte</h3>
+                    <p>Mich reizen Visuals, Charaktere, Zeichnungen und alles, was Technik mit Gestaltung verbindet.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section fade">
+            <div class="section-heading">
+                <p class="eyebrow">Skills</p>
+                <h2>Mein aktueller Lernstand</h2>
+            </div>
+
+            <div class="skill-list">
+                <article class="skill-row">
+                    <header>
+                        <span>HTML</span>
+                        <span>90%</span>
+                    </header>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 90%;"></div>
+                    </div>
+                </article>
+
+                <article class="skill-row">
+                    <header>
+                        <span>CSS</span>
+                        <span>85%</span>
+                    </header>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 85%;"></div>
+                    </div>
+                </article>
+
+                <article class="skill-row">
+                    <header>
+                        <span>JavaScript</span>
+                        <span>72%</span>
+                    </header>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 72%;"></div>
+                    </div>
+                </article>
+
+                <article class="skill-row">
+                    <header>
+                        <span>Python</span>
+                        <span>70%</span>
+                    </header>
+                    <div class="skill-bar">
+                        <div class="skill-fill" style="width: 70%;"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Thanuran Sarveswaran Portfolio
+    </footer>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>

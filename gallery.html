@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie | Thanuran Sarveswaran</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <style>
+        .gallery-button {
+            width: 100%;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            text-align: left;
+            overflow: hidden;
+            color: inherit;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-button:hover {
+            transform: translateY(-6px);
+        }
+
+        .gallery-button img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .gallery-button .gallery-text {
+            padding: 18px 20px 22px;
+        }
+
+        .gallery-button h2 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text);
+            text-shadow: none;
+        }
+
+        .gallery-button p {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .gallery-note {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(3, 8, 16, 0.84);
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-panel {
+            width: min(980px, 100%);
+            max-height: 90vh;
+            overflow: auto;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: var(--panel-strong);
+            box-shadow: var(--shadow);
+        }
+
+        .lightbox-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .lightbox-counter {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lightbox-nav,
+        .lightbox-close {
+            min-width: 44px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .lightbox-nav:hover,
+        .lightbox-close:hover {
+            border-color: rgba(108, 243, 255, 0.42);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lightbox-image-wrap {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .lightbox-image {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            background: #060b14;
+        }
+
+        body.light .lightbox-image {
+            background: #eef5ff;
+        }
+
+        .lightbox-caption {
+            padding: 18px 6px 4px;
+        }
+
+        .lightbox-caption strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .lightbox-caption span {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 760px) {
+            .gallery-button img {
+                height: 220px;
+            }
+
+            .lightbox {
+                padding: 14px;
+            }
+
+            .lightbox-panel {
+                padding: 14px;
+            }
+
+            .lightbox-top {
+                flex-wrap: wrap;
+            }
+
+            .lightbox-image {
+                max-height: 56vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <header class="main-nav">
+        <div class="navbar">
+            <a class="logo" href="index.html">Thanuran Portfolio</a>
+
+            <nav id="mobileNav" class="nav-links" aria-label="Hauptnavigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">&Uuml;ber mich</a>
+                <a href="projects.html">Projekte</a>
+                <a href="gallery.html">Galerie</a>
+                <a href="contact.html">Kontakt</a>
+                <a href="game.html">Game</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-button" type="button" aria-label="Farbschema wechseln">&#9728;</button>
+                <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-intro fade">
+            <p class="eyebrow">Gallery</p>
+            <h1>Meine Galerie</h1>
+            <p>
+                Hier findest du einige Zeichnungen, Render und Bilder aus meinen kreativen Projekten.
+                Klicke auf ein Bild, damit es groesser aufgeht.
+            </p>
+        </section>
+
+        <section class="content-section fade">
+            <p class="gallery-note">Bilder anklicken</p>
+
+            <div class="gallery-grid">
+                <button class="gallery-button" type="button" data-image="Neuer Ordner/BIRD.png" data-title="Bird" data-description="Digitale Zeichnung aus meinen kreativen Uebungen.">
+                    <img src="Neuer Ordner/BIRD.png" alt="Digitale Zeichnung von einem Vogel">
+                    <div class="gallery-text">
+                        <h2>Bird</h2>
+                        <p>Digitale Zeichnung</p>
+                    </div>
+                </button>
+
+                <button class="gallery-button" type="button" data-image="raven.jpg" data-title="Raven" data-description="Dunklere Character- und Stilidee mit illustrativem Look.">
+                    <img src="raven.jpg" alt="Illustration mit dem Titel Raven">
+                    <div class="gallery-text">
+                        <h2>Raven</h2>
+                        <p>Illustration / Charakteridee</p>
+                    </div>
+                </button>
+
+                <button class="gallery-button" type="button" data-image="Neuer Ordner/Kingdom Knight.jpg" data-title="Kingdom Knight" data-description="Fantasy-Konzept mit Game-Atmosphaere und klarer Szene.">
+                    <img src="Neuer Ordner/Kingdom Knight.jpg" alt="Artwork zu Kingdom Knight">
+                    <div class="gallery-text">
+                        <h2>Kingdom Knight</h2>
+                        <p>Fantasy / Game Konzept</p>
+                    </div>
+                </button>
+
+                <button class="gallery-button" type="button" data-image="3d.jpeg" data-title="3D Visual" data-description="Render eines 3D-Modells als visueller Einblick in meine Experimente.">
+                    <img src="3d.jpeg" alt="Render eines 3D-Modells">
+                    <div class="gallery-text">
+                        <h2>3D Visual</h2>
+                        <p>3D Render</p>
+                    </div>
+                </button>
+
+                <button class="gallery-button" type="button" data-image="Neuer Ordner/shark.jpeg" data-title="Shark Study" data-description="Kreative Tierstudie mit einfacher, klarer Bildsprache.">
+                    <img src="Neuer Ordner/shark.jpeg" alt="Illustration eines Hais">
+                    <div class="gallery-text">
+                        <h2>Shark Study</h2>
+                        <p>Illustration / Uebung</p>
+                    </div>
+                </button>
+
+                <button class="gallery-button" type="button" data-image="Neuer Ordner/2d.tscn kingdom kight.png" data-title="2D Scene" data-description="Screenshot aus einer 2D-Spielszene mit Fantasy-Stimmung.">
+                    <img src="Neuer Ordner/2d.tscn kingdom kight.png" alt="2D Szene aus einem Spielprojekt">
+                    <div class="gallery-text">
+                        <h2>2D Scene</h2>
+                        <p>Game Screenshot</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Thanuran Sarveswaran Portfolio
+    </footer>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+            <div class="lightbox-top">
+                <span id="lightboxCounter" class="lightbox-counter"></span>
+
+                <div class="lightbox-controls">
+                    <button id="lightboxPrev" class="lightbox-nav" type="button" aria-label="Vorheriges Bild">&#8592;</button>
+                    <button id="lightboxNext" class="lightbox-nav" type="button" aria-label="Naechstes Bild">&#8594;</button>
+                    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Popup schliessen">&#10005;</button>
+                </div>
+            </div>
+
+            <div class="lightbox-image-wrap">
+                <img id="lightboxImage" class="lightbox-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="">
+            </div>
+
+            <div class="lightbox-caption">
+                <strong id="lightboxTitle"></strong>
+                <span id="lightboxDescription"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    <script>
+        const EMPTY_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxTitle = document.getElementById("lightboxTitle");
+        const lightboxDescription = document.getElementById("lightboxDescription");
+        const lightboxCounter = document.getElementById("lightboxCounter");
+        const lightboxClose = document.getElementById("lightboxClose");
+        const lightboxPrev = document.getElementById("lightboxPrev");
+        const lightboxNext = document.getElementById("lightboxNext");
+        const galleryItems = Array.from(document.querySelectorAll(".gallery-button"));
+        let activeIndex = -1;
+
+        function showLightboxItem(index) {
+            const item = galleryItems[index];
+            const img = item.querySelector("img");
+
+            activeIndex = index;
+            lightboxImage.src = item.dataset.image;
+            lightboxImage.alt = img ? img.alt : "";
+            lightboxTitle.textContent = item.dataset.title || "";
+            lightboxDescription.textContent = item.dataset.description || "";
+            lightboxCounter.textContent = index + 1 + " / " + galleryItems.length;
+        }
+
+        function openLightbox(index) {
+            showLightboxItem(index);
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+            lightboxImage.src = EMPTY_IMAGE;
+            lightboxImage.alt = "";
+            document.body.style.overflow = "";
+            activeIndex = -1;
+        }
+
+        function stepLightbox(direction) {
+            if (activeIndex === -1) {
+                return;
+            }
+
+            const nextIndex = (activeIndex + direction + galleryItems.length) % galleryItems.length;
+            showLightboxItem(nextIndex);
+        }
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener("click", () => {
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+        lightboxNext.addEventListener("click", () => stepLightbox(1));
+
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (!lightbox.classList.contains("open")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+
+            if (event.key === "ArrowLeft") {
+                stepLightbox(-1);
+            }
+
+            if (event.key === "ArrowRight") {
+                stepLightbox(1);
+            }
+        });
+    </script>
+</body>
+</html>

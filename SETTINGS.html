@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Settings</h1>
+        <div class="line"></div>
+
+        <div class="control">
+            <label for="speed">Game Speed</label>
+            <input type="range" min="80" max="250" value="150" id="speed">
+        </div>
+
+        <p class="stat">Highscore: <span id="highscore">0</span></p>
+
+        <div class="buttons">
+            <a class="button-link" href="game.html">
+                <button type="button">Open Game</button>
+            </a>
+
+            <a class="button-link" href="Untitled-1.html">
+                <button type="button" class="secondary">Back</button>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const highscore = localStorage.getItem("highscore") || "0";
+        const highscoreElement = document.getElementById("highscore");
+
+        if (highscoreElement) {
+            highscoreElement.textContent = highscore;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <header class="main-nav">
+        <div class="navbar">
+            <a class="logo" href="index.html">MY PORTFOLIO</a>
+
+            <nav id="mobileNav" class="nav-links" aria-label="Hauptnavigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">&Uuml;ber mich</a>
+                <a href="projects.html">Projekte</a>
+                <a href="gallery.html">Galerie</a>
+                <a href="contact.html">Kontakt</a>
+                <a href="game.html">Game</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-button" type="button" aria-label="Farbschema wechseln">&#9728;</button>
+                <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menue oeffnen">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-intro fade">
+            <h1>Kontakt</h1>
+            <p>Hier kannst du mich erreichen.</p>
+        </section>
+
+        <section class="contact-layout fade">
+            <div class="contact-card">
+                <h2>Social Links</h2>
+
+                <div class="contact-links">
+                    <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+                    <a href="mailto:sense.thanur@gmail.com">Email</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <h2>Nachricht senden</h2>
+
+                <form class="contact-form" onsubmit="event.preventDefault()">
+                    <div class="form-field">
+                        <input type="text" placeholder="Dein Name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <input type="email" placeholder="Deine Email" required>
+                    </div>
+
+                    <div class="form-field">
+                        <textarea placeholder="Deine Nachricht" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit">Senden</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Thanuran Sarveswaran Portfolio
+    </footer>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
